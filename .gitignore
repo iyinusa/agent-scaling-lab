@@ -145,6 +145,7 @@ venv.bak/
 
 # mkdocs documentation
 /site
+/secure
 
 # mypy
 .mypy_cache/

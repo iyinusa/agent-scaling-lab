@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-scaling-lab"
+version = "0.1.0"
+description = "Open-source CLI demonstrating the 5 architectural scaling strategies from 'Towards a Science of Scaling Agent Systems'."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Agent Scaling Lab Contributors"},
+]
+
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "httpx>=0.25.0",
+    "python-dotenv>=1.0.0",
+    "openai>=1.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.3.0",
+]
+gemini = [
+    "google-genai>=1.0.0",
+]
+anthropic = [
+    "anthropic>=0.18.0",
+]
+all = [
+    "agent-scaling-lab[dev,gemini,anthropic]",
+]
+
+[project.scripts]
+agent-scale = "agent_lab.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests"]
+asyncio_mode = "auto"
